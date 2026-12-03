@@ -164,7 +164,7 @@ export const people: Person[] = [
   { id: "dezao", name: "Dezão" },
   { id: "murilo", name: "Murilo" },
   { id: "maria", name: "Maria" },
-  { id: "gi", name: "Gi" },
+  { id: "gi", name: "Gih Goes" },
   { id: "tiago-santi", name: "Tiago Santi" },
   { id: "ana-romeu", name: "Ana Romeu" },
   { id: "sheila-chang", name: "Sheila Chang" },

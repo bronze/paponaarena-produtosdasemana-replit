@@ -763,4 +763,11 @@ export const products: Product[] = [
   { id: "icloud", name: "iCloud", category: "Productivity", url: "https://www.icloud.com" },
   { id: "macbook-pro-m5", name: "MacBook Pro M5", category: "Hardware", url: "https://www.apple.com/macbook-pro/" },
   { id: "combo-claude-code-posthog", name: "Claude Code + PostHog", category: "AI Tools", alsoCredits: ["claude-code", "posthog"] },
+  { id: "tripe-eucos-62", name: "Tripé Eucos 62", category: "Hardware", url: "https://www.amazon.com.br/dp/B09XHZ8F7F" },
+  { id: "claude-duet", name: "Claude Duet", category: "AI Tools", url: "https://claude.ai", parentId: "claude" },
+  { id: "replit-mission", name: "Replit Mission", category: "AI Tools", url: "https://replit.com", parentId: "replit" },
+  { id: "ifixit-tools", name: "iFixit Tools", category: "Hardware", url: "https://www.ifixit.com/Tools" },
+  { id: "samsung-galaxy", name: "Samsung Galaxy", category: "Hardware", url: "https://www.samsung.com/br/smartphones/" },
+  { id: "figurinha-com-audio", name: "Figurinha com Áudio", category: "Social" },
+  { id: "ultrahuman", name: "Ultrahuman", category: "Fitness", url: "https://www.ultrahuman.com" },
 ];
