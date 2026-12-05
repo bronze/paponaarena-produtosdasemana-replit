@@ -75,11 +75,11 @@ export function RankRow({
       data-testid={testId}
     >
       <p className="text-2xl font-extrabold leading-tight tracking-[-0.035em] tabular-nums text-muted-foreground sm:text-3xl">{rank}</p>
-      <div className="min-w-0 space-y-1">
+      <div className="flex min-w-0 flex-col gap-1">
         <h2 className="text-lg font-bold leading-snug tracking-[-0.01em]">
           <Link
             href={href}
-            className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+            className="outline-hidden after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
             onClick={onClick}
           >
             {title}

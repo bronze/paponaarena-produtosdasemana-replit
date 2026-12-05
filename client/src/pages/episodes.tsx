@@ -76,7 +76,7 @@ function EpisodeRow({ row }: { row: EpisodeRowData }) {
         <h3 className="text-lg font-bold leading-snug tracking-[-0.01em] text-balance">
           <Link
             href={`/episodios/${episode.id}`}
-            className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+            className="outline-hidden after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
             onClick={() => posthog.capture("episode_viewed", { episode_id: episode.id, episode_date: episode.date })}
           >
             {episode.title}
@@ -320,7 +320,7 @@ function EpisodeDetail() {
                 href={episode.youtubeLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-none transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-hidden transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 onClick={() => posthog.capture("episode_external_link_clicked", { episode_id: episode.id, platform: "youtube" })}
                 data-testid="link-youtube"
               >
@@ -332,7 +332,7 @@ function EpisodeDetail() {
                 href={episode.spotifyLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-none transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-hidden transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 onClick={() => posthog.capture("episode_external_link_clicked", { episode_id: episode.id, platform: "spotify" })}
                 data-testid="link-spotify"
               >

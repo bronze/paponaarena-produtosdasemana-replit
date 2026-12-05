@@ -97,7 +97,7 @@ function LatestEpisodeCinza({ episode, cast, mentionCount, products }: LatestEpi
       <Link
         href={`/episodios/${episode.id}`}
         onClick={() => trackOpen(episode)}
-        className="group inline-flex h-12 w-fit items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground outline-none transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="group inline-flex h-12 w-fit items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground outline-hidden transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         Ver episódio <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </Link>
@@ -135,13 +135,13 @@ function LatestEpisodeEscuro({ episode, cast, mentionCount, products }: LatestEp
           <Link
             href={`/episodios/${episode.id}`}
             onClick={() => trackOpen(episode)}
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground outline-none transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-sidebar-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground outline-hidden transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-sidebar-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
           >
             Ver episódio <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
           <PodcastLinks
             episode={episode}
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-sidebar-border px-5 text-sm font-semibold outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-foreground"
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-sidebar-border px-5 text-sm font-semibold outline-hidden transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-foreground"
           />
         </div>
       </div>

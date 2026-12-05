@@ -23,7 +23,7 @@ const explore = [
 ];
 
 const pillBase =
-  "inline-flex h-12 items-center gap-2 rounded-full border px-5 text-base font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2";
+  "inline-flex h-12 items-center gap-2 rounded-full border px-5 text-base font-semibold outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-offset-2";
 const pillLight = "bg-card hover:bg-highlight focus-visible:ring-ring";
 const pillDark = "border-sidebar-border hover:bg-sidebar-accent focus-visible:ring-sidebar-foreground focus-visible:ring-offset-sidebar";
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
           <ul className="grid grid-cols-2 gap-4 sm:max-w-md" aria-label="Hosts">
             {hosts.map((host) => (
               <li key={host.id}>
-                <Link href={`/pessoas/${host.id}`} className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4">
+                <Link href={`/pessoas/${host.id}`} className="group block rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4">
                   <img
                     src={host.img}
                     alt=""
@@ -117,7 +117,7 @@ export default function AboutPage() {
               <li key={item.href} className="border-b border-foreground/15">
                 <Link
                   href={item.href}
-                  className="group flex min-h-16 items-center justify-between gap-4 px-2 py-4 outline-none transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  className="group flex min-h-16 items-center justify-between gap-4 px-2 py-4 outline-hidden transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
                   <span>
                     <span className="block text-xl font-bold leading-tight tracking-[-0.02em]">{item.label}</span>
@@ -135,7 +135,7 @@ export default function AboutPage() {
       {milestone && (
         <Band>
           <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16">
-            <p className="text-[6rem] font-extrabold leading-none tracking-[-0.05em] md:text-[9rem]" aria-hidden="true">
+            <p className="text-[6rem] font-extrabold leading-none tracking-tighter md:text-[9rem]" aria-hidden="true">
               #1000<span className="text-primary">.</span>
             </p>
             <div className="max-w-2xl space-y-5">

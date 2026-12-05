@@ -212,7 +212,7 @@ function ProductDetail({ id }: { id: string }) {
                 href={site.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-none transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-hidden transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 onClick={() => posthog.capture("product_url_clicked", { product_id: site.id, product_name: site.name })}
                 data-testid={site.id === product.id ? "link-product-url" : `link-product-url-${site.id}`}
               >

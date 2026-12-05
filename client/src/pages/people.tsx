@@ -102,11 +102,11 @@ function PersonRow({ row, query, byEpisodes, max }: { row: PersonRowData; query:
         {hostAvatars[row.id] ? <AvatarImage src={hostAvatars[row.id]} alt="" /> : null}
         <AvatarFallback className="text-sm font-semibold">{initials(row.name)}</AvatarFallback>
       </Avatar>
-      <div className="min-w-0 space-y-1">
+      <div className="flex min-w-0 flex-col gap-1">
         <h2 className="text-lg font-bold leading-snug tracking-[-0.01em]">
           <Link
             href={`/pessoas/${row.id}`}
-            className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+            className="outline-hidden after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
             onClick={() => posthog.capture("person_viewed", { person_id: row.id, source: "list" })}
           >
             {row.name}
@@ -337,7 +337,7 @@ function PersonDetail() {
             href={person.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-none transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="mt-5 inline-flex h-12 items-center gap-2 rounded-full border bg-card px-5 text-sm font-semibold outline-hidden transition-colors hover:bg-highlight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={() => posthog.capture("person_linkedin_clicked", { person_id: person.id })}
             data-testid="link-linkedin"
           >

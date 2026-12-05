@@ -25,7 +25,7 @@ export function StatBand({ items, className }: { items: StatBandItem[]; classNam
           <Link
             key={item.label}
             href={item.href}
-            className="bg-background px-6 py-6 outline-none ring-inset ring-ring transition-colors hover:bg-highlight focus-visible:ring-2"
+            className="bg-background px-6 py-6 outline-hidden ring-inset ring-ring transition-colors hover:bg-highlight focus-visible:ring-2"
             onClick={item.onClick}
           >
             {content}

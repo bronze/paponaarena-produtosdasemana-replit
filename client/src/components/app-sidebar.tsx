@@ -49,7 +49,7 @@ export function AppSidebar() {
         <Link
           href="/"
           onClick={closeMobile}
-          className="flex items-center gap-2 rounded-md px-2 py-3 outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent focus-visible:ring-2"
+          className="flex items-center gap-2 rounded-md px-2 py-3 outline-hidden ring-sidebar-ring transition-colors hover:bg-sidebar-accent focus-visible:ring-2"
           data-testid="link-sidebar-home"
         >
           <RadarIcon className="h-8 w-8 shrink-0 text-primary" />
