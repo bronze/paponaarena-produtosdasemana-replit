@@ -1,4 +1,4 @@
-import { categoryLabel, categoryPath } from "../client/src/lib/categories";
+import { categoryLabel, categoryPath } from "../../client/src/lib/categories";
 import {
   episodes,
   getCategoryBySlug,
@@ -16,11 +16,11 @@ import {
   getLastUpdated,
   people,
   resolveParent,
-} from "../client/src/lib/data-utils";
-import { formatLongDate } from "../client/src/lib/dates";
-import { getAboutCopy, getThousandthMention, MAINTAINER, REPLIT_URL } from "../client/src/lib/about";
-import { categorySummary, episodeSummary, homeSummary, personSummary, productSummary } from "../client/src/lib/summaries";
-import { getJsonLd, getPageMeta, SITE_NAME, SITE_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL } from "../client/src/lib/seo";
+} from "../../client/src/lib/data-utils";
+import { formatLongDate } from "../../client/src/lib/dates";
+import { getAboutCopy, getThousandthMention, MAINTAINER, REPLIT_URL } from "../../client/src/lib/about";
+import { categorySummary, episodeSummary, homeSummary, personSummary, productSummary } from "../../client/src/lib/summaries";
+import { getJsonLd, getPageMeta, SITE_NAME, SITE_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL } from "../../client/src/lib/seo";
 
 function esc(value: string): string {
   return value

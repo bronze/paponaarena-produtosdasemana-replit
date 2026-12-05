@@ -1,40 +1,10 @@
-import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
 import { rm, readFile, readdir } from "fs/promises";
 import path from "path";
 import { checkData, checkPrerender } from "./check-data";
 import { mentions } from "../client/src/lib/data";
+import { knownRoutes, routeFile } from "./site";
 
-
-// server deps to bundle to reduce openat(2) syscalls
-// which helps cold start times
-const allowlist = [
-  "@google/generative-ai",
-  "axios",
-  "connect-pg-simple",
-  "cors",
-  "date-fns",
-  "drizzle-orm",
-  "drizzle-zod",
-  "express",
-  "express-rate-limit",
-  "express-session",
-  "jsonwebtoken",
-  "memorystore",
-  "multer",
-  "nanoid",
-  "nodemailer",
-  "openai",
-  "passport",
-  "passport-local",
-  "pg",
-  "stripe",
-  "uuid",
-  "ws",
-  "xlsx",
-  "zod",
-  "zod-validation-error",
-];
 
 async function buildAll() {
   const dataErrors = checkData();
@@ -48,32 +18,11 @@ async function buildAll() {
 
   await rm("dist", { recursive: true, force: true });
 
-  console.log("building client...");
+  console.log("building site...");
   await viteBuild();
 
   await checkClientData();
-
-  console.log("building server...");
-  const pkg = JSON.parse(await readFile("package.json", "utf-8"));
-  const allDeps = [
-    ...Object.keys(pkg.dependencies || {}),
-    ...Object.keys(pkg.devDependencies || {}),
-  ];
-  const externals = allDeps.filter((dep) => !allowlist.includes(dep));
-
-  await esbuild({
-    entryPoints: ["server/index.ts"],
-    platform: "node",
-    bundle: true,
-    format: "cjs",
-    outfile: "dist/index.cjs",
-    define: {
-      "process.env.NODE_ENV": '"production"',
-    },
-    minify: true,
-    external: externals,
-    logLevel: "info",
-  });
+  await checkPages();
 }
 
 /**
@@ -99,6 +48,28 @@ async function checkClientData() {
       throw new Error(`dados vazaram para o JavaScript do site (${file} contém ${sentinel})`);
     }
   }
+}
+
+/** Cada rota conhecida virou um HTML em dist/public (gerados pelo plugin script/vite-prerender.ts), e há um 404.html. */
+async function checkPages() {
+  const outDir = "dist/public";
+  const files = new Set(
+    (await readdir(outDir, { recursive: true }))
+      .filter((f) => f.endsWith(".html"))
+      .map((f) => f.split(path.sep).join("/")),
+  );
+  const routes = knownRoutes();
+  const missing = routes.filter((route) => !files.has(routeFile(route)));
+  if (missing.length) {
+    throw new Error(`${missing.length} página(s) sem HTML em ${outDir}: ${missing.slice(0, 10).join(", ")}`);
+  }
+  if (!files.has("404.html")) throw new Error(`404.html ausente em ${outDir}`);
+  for (const file of ["sitemap.xml", "llms.txt", "llms-full.txt"]) {
+    await readFile(path.join(outDir, file)).catch(() => {
+      throw new Error(`${file} ausente em ${outDir}`);
+    });
+  }
+  console.log(`${routes.length} páginas + 404.html conferidas`);
 }
 
 buildAll().catch((err) => {

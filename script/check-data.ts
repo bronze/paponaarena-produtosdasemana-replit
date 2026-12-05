@@ -2,7 +2,7 @@ import "../client/src/lib/data-static";
 import { episodes, mentions, people, products } from "../client/src/lib/data";
 import { categoryLabel, categoryPath } from "../client/src/lib/categories";
 import { getUniqueCategories, resolveParent } from "../client/src/lib/data-utils";
-import { prerender } from "../server/prerender";
+import { prerender } from "./site/prerender";
 
 /** Valida a consistência dos dados em client/src/lib/data/. Retorna a lista de problemas (vazia = ok). */
 export function checkData(): string[] {

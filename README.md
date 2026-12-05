@@ -60,9 +60,9 @@ Sem elas, o app funciona normalmente e o PostHog simplesmente não é iniciado. 
 
 | Comando | O que faz |
 |---|---|
-| `npm run dev` | Servidor de desenvolvimento (Express + Vite com HMR) |
-| `npm run build` | Valida os dados e gera o build de produção em `dist/` |
-| `npm start` | Roda o build de produção (`dist/index.cjs`) |
+| `npm run dev` | Servidor de desenvolvimento do Vite (porta 5000), com as páginas já prerenderizadas |
+| `npm run build` | Valida os dados e gera o site estático em `dist/public/` (um HTML por página) |
+| `npm run preview` | Serve o `dist/public/` gerado, como vai ficar no ar |
 | `npm run check` | Checagem de tipos (`tsc`) |
 | `npm run check:data` | Valida a consistência dos dados (ids, menções, hosts/cohosts) |
 
@@ -81,13 +81,15 @@ client/
       data-utils.ts   # agregações e rankings (recebe os dados via initData)
       data-static.ts  # carrega os dados no Node (servidor e scripts); nunca no navegador
       seo.ts          # title, description, canonical e JSON-LD por rota
-server/
-  index.ts            # Express
-  seo.ts              # sitemap.xml e validação de rotas (404 real)
-  prerender.ts        # injeta head e conteúdo de cada rota no HTML
 script/
-  build.ts            # build do cliente (Vite) e do servidor (esbuild)
+  build.ts            # checagens + build do Vite + conferência das páginas geradas
   check-data.ts       # validação dos dados
+  vite-prerender.ts   # plugin do Vite: prerender no dev e HTML de cada página no build
+  vite-radar-data.ts  # plugin do Vite: dados num JSON separado do JavaScript
+  site/
+    routes.ts         # rotas que existem (404 real) e sitemap.xml
+    prerender.ts      # injeta head e conteúdo de cada rota no HTML
+    llms.ts           # llms.txt e llms-full.txt
 attached_assets/      # avatares e áudios usados nas páginas de pessoa
 ```
 

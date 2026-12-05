@@ -1,17 +1,28 @@
-import type { Express } from "express";
-import { episodes, products, people } from "../client/src/lib/data";
-import { getCategoryBySlug, getUniqueCategories } from "../client/src/lib/data-utils";
-import { categoryPath } from "../client/src/lib/categories";
-import { getLastModified, SITE_URL } from "../client/src/lib/seo";
-import { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
-
-export { SITE_URL };
+import { episodes, products, people } from "../../client/src/lib/data";
+import { getCategoryBySlug, getUniqueCategories } from "../../client/src/lib/data-utils";
+import { categoryPath } from "../../client/src/lib/categories";
+import { getLastModified, SITE_URL } from "../../client/src/lib/seo";
 
 const episodeIds = new Set(episodes.map((e) => String(e.id)));
 const productIds = new Set(products.map((p) => p.id));
 const personIds = new Set(people.map((p) => p.id));
 
 const listRoutes = ["/episodios", "/produtos", "/categorias", "/pessoas", "/sobre"];
+
+/**
+ * Todas as rotas que existem no site, cada uma vira um HTML no build.
+ * Inclui as variações de produto (parentId): a página delas existe, com canonical no pai.
+ */
+export function knownRoutes(): string[] {
+  return [
+    "/",
+    ...listRoutes,
+    ...episodes.map((e) => `/episodios/${e.id}`),
+    ...products.map((p) => `/produtos/${encodeURIComponent(p.id)}`),
+    ...people.map((p) => `/pessoas/${encodeURIComponent(p.id)}`),
+    ...getUniqueCategories().map((c) => categoryPath(c)),
+  ];
+}
 
 export function isKnownRoute(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -50,7 +61,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function buildSitemap(): string {
+export function buildSitemap(): string {
   const paths: string[] = [
     "/",
     ...listRoutes,
@@ -71,7 +82,8 @@ function buildSitemap(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
-// Endereços antigos, em inglês, e os novos em português
+// Endereços antigos, em inglês, e os novos em português.
+// Só existiram no endereço antigo (replit.app): usados no redirecionamento de lá, não no site novo.
 const legacySections: Record<string, string> = {
   episodes: "/episodios",
   products: "/produtos",
@@ -97,29 +109,4 @@ export function legacyRedirect(pathname: string): string | null {
     return getUniqueCategories().includes(name) ? categoryPath(name) : target;
   }
   return `${target}/${rawId}`;
-}
-
-export function registerSeoRoutes(app: Express) {
-  // 301 permanente: links antigos e páginas já indexadas passam para o endereço em português
-  app.use((req, res, next) => {
-    if (req.method !== "GET" && req.method !== "HEAD") return next();
-    const target = legacyRedirect(req.path);
-    if (!target) return next();
-    const query = req.originalUrl.slice(req.path.length);
-    res.redirect(301, `${target}${query}`);
-  });
-
-  const sitemap = buildSitemap();
-  app.get("/sitemap.xml", (_req, res) => {
-    res.type("application/xml").send(sitemap);
-  });
-
-  const llmsTxt = buildLlmsTxt();
-  const llmsFullTxt = buildLlmsFullTxt();
-  app.get("/llms.txt", (_req, res) => {
-    res.type("text/plain; charset=utf-8").send(llmsTxt);
-  });
-  app.get("/llms-full.txt", (_req, res) => {
-    res.type("text/plain; charset=utf-8").send(llmsFullTxt);
-  });
 }
