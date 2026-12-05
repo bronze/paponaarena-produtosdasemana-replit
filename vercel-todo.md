@@ -59,18 +59,18 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 - [x] No DNS do carlosbronze.com: `CNAME radar → cname.vercel-dns.com` (usar o valor que a Vercel mostrar).
 - [x] Esperar o HTTPS ficar ativo e repetir os testes da Fase 3 no domínio final.
 
-## Fase 5 — Virada e redirecionamento do replit.app
+## Fase 5 — Virada (sem redirect do replit.app)
 
-O Google e os links compartilhados apontam pro `replit.app`. Pra não perder isso, o Replit continua no ar por um tempo, só redirecionando:
+**Decisão (2026-12-05):** não vai ter redirect no Replit, porque não dá mais pra publicar nada lá. Consequências aceitas:
+- Os links antigos pro `replit.app` continuam mostrando a versão antiga enquanto o deploy de lá existir; quando ele sair do ar, quebram.
+- A "Mudança de endereço" do Search Console exige 301 no domínio antigo, então não dá pra usar. O domínio novo começa a ser indexado do zero.
+- Os caminhos antigos em inglês (`/products/x`) não são atendidos no domínio novo (só existiram no `replit.app`).
 
-- [ ] Publicar no Replit uma versão mínima que responde **301** pra `https://radar.carlosbronze.com` + o mesmo caminho e query, incluindo:
-  - os caminhos antigos em inglês já convertidos (`/products/x` → `radar…/produtos/x`), pra não fazer dois redirects seguidos
-  - `google6848d4bda8609a96.html` e `BingSiteAuth.xml` servidos normalmente, pra não perder a verificação das ferramentas de busca
-- [ ] Google Search Console: adicionar `radar.carlosbronze.com`, enviar o sitemap, e usar a "Mudança de endereço" a partir da propriedade antiga, se ela permitir.
-- [ ] Bing Webmaster Tools: mesmo processo.
-- [ ] PostHog: incluir o domínio novo nas URLs autorizadas, se houver filtro por domínio.
+- [ ] Google Search Console: adicionar `radar.carlosbronze.com` (verificação por DNS cobre o subdomínio) e enviar o `sitemap.xml`.
+- [ ] Bing Webmaster Tools: mesmo processo (dá pra importar do Search Console).
+- [ ] PostHog: incluir o domínio novo nas URLs autorizadas, se houver filtro por domínio, e conferir se os eventos chegam com `$host = radar.carlosbronze.com`.
 - [ ] Atualizar o link do site onde ele estiver divulgado (LinkedIn, descrição do podcast etc.).
-- [ ] Manter o redirect por uns 6 meses, até o Google mostrar só o domínio novo. Depois disso, desligar o deploy do Replit.
+- [ ] Desligar o deploy do Replit quando o domínio novo estiver indexado (ou antes, se preferir não deixar a versão antiga no ar).
 
 ## Fase 6 — Limpeza
 
@@ -78,6 +78,7 @@ O Google e os links compartilhados apontam pro `replit.app`. Pra não perder iss
 - [ ] Remover os 3 plugins `@replit/vite-plugin-*` do `package.json` e do `vite.config.ts`.
 - [ ] Remover as sobras de banco e login: `drizzle.config.ts`, `shared/schema.ts` (e o alias `@shared`, se nada mais usar), script `db:push` e dependências (`drizzle-*`, `pg`, `connect-pg-simple`, `passport*`, `express-session`, `memorystore`).
 - [ ] Apagar a pasta `server/` se tiver ficado vazia depois da Fase 1.
+- [ ] Remover `legacyRedirect` de `script/site/routes.ts` (e o export em `script/site/index.ts`): só servia pro redirect do Replit, que não vai existir.
 - [ ] Decidir sobre o texto "Este site foi feito com Replit." em `client/src/lib/about.ts` (continua verdadeiro: tirar, manter ou trocar).
 - [ ] Atualizar o endereço em `README.md`, `PRODUCT.md`, `seo-todo.md`, `geo-todo.md`.
 - [x] Renomear o repo no GitHub pra `paponaarena-radar` (`gh repo rename paponaarena-radar`) e atualizar o `origin` local.
@@ -88,5 +89,5 @@ O Google e os links compartilhados apontam pro `replit.app`. Pra não perder iss
 
 ## Decisões em aberto
 
-- Quanto tempo manter o redirect no Replit.
+- Quando desligar o deploy antigo no Replit.
 - O que fazer com o texto sobre o Replit na página "Sobre".
