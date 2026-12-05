@@ -6,7 +6,7 @@ Radar dos **produtos da semana** citados no podcast **Papo na Arena**: ranking d
 
 Ouça o podcast: [Spotify](https://open.spotify.com/show/7lcBkPYn5HgEZjTkJhNUFJ) · [YouTube](https://www.youtube.com/@PaponaArena)
 
-Este site foi feito com [Replit](https://replit.com).
+Este site é feito com [Claude Code](https://claude.com/claude-code) e hospedado na [Vercel](https://vercel.com). A primeira versão foi feita no [Replit](https://replit.com).
 
 ---
 

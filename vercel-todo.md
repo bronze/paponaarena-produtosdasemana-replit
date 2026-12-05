@@ -80,7 +80,7 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 - [x] Remover as sobras de banco e login: `drizzle.config.ts`, `shared/schema.ts` (e o alias `@shared`, se nada mais usar), script `db:push` e dependências (`drizzle-*`, `pg`, `connect-pg-simple`, `passport*`, `express-session`, `memorystore`). Também saíram `ws`, `bufferutil` e `esbuild`, sobras do servidor Express, e o `name` do `package.json` virou `paponaarena-radar`.
 - [x] Apagar a pasta `server/` se tiver ficado vazia depois da Fase 1.
 - [x] Remover `legacyRedirect` de `script/site/routes.ts` (e o export em `script/site/index.ts`): só servia pro redirect do Replit, que não vai existir.
-- [ ] Decidir sobre o texto "Este site foi feito com Replit." em `client/src/lib/about.ts` (continua verdadeiro: tirar, manter ou trocar).
+- [x] Decidir sobre o texto "Este site foi feito com Replit.": trocado por "Feito com Claude Code e hospedado na Vercel" na sidebar, em `/sobre` (app e HTML prerenderizado), na description de `/sobre` e no README. O evento `replit_link_clicked` virou `built_with_link_clicked` (`tool`: `claude-code` ou `vercel`).
 - [x] Atualizar o endereço em `README.md`, `PRODUCT.md`, `seo-todo.md`, `geo-todo.md`.
 - [x] Renomear o repo no GitHub pra `paponaarena-radar` (`gh repo rename paponaarena-radar`) e atualizar o `origin` local.
 - [x] Copiar a memória do Claude Code de `~/.claude/projects/-home-bronze-coding-paponaarena-produtosdasemana-replit/` pra `~/.claude/projects/-home-bronze-coding-paponaarena-radar/`.
@@ -91,4 +91,3 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 ## Decisões em aberto
 
 - Quando desligar o deploy antigo no Replit.
-- O que fazer com o texto sobre o Replit na página "Sobre".

@@ -4,7 +4,7 @@ import { ArrowRight, Globe } from "lucide-react";
 import { posthog } from "@/lib/analytics";
 import { SiLinkedin, SiSpotify, SiYoutube } from "react-icons/si";
 import { cn } from "@/lib/utils";
-import { getAboutCopy, getThousandthMention, MAINTAINER, REPLIT_URL } from "@/lib/about";
+import { getAboutCopy, getThousandthMention, MAINTAINER, BUILT_WITH } from "@/lib/about";
 import { formatLongDate } from "@/lib/dates";
 import { SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL } from "@/lib/seo";
 import arthurImg from "@assets/arthur_1772132984125.webp";
@@ -184,15 +184,25 @@ export default function AboutPage() {
               </ExternalPill>
             </div>
             <p className="border-t border-sidebar-border pt-6 text-base text-sidebar-foreground/70">
-              {copy.replit}{" "}
+              Este site é feito com{" "}
               <a
-                href={REPLIT_URL}
+                href={BUILT_WITH.claudeCode.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-inline text-sidebar-foreground"
-                onClick={() => posthog.capture("replit_link_clicked", { source: "about" })}
+                onClick={() => posthog.capture("built_with_link_clicked", { tool: "claude-code", source: "about" })}
               >
-                Conheça o Replit
+                {BUILT_WITH.claudeCode.name}
+              </a>{" "}
+              e hospedado na{" "}
+              <a
+                href={BUILT_WITH.vercel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-inline text-sidebar-foreground"
+                onClick={() => posthog.capture("built_with_link_clicked", { tool: "vercel", source: "about" })}
+              >
+                {BUILT_WITH.vercel.name}
               </a>
               .
             </p>

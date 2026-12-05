@@ -18,7 +18,7 @@ import {
   resolveParent,
 } from "../../client/src/lib/data-utils";
 import { formatLongDate } from "../../client/src/lib/dates";
-import { getAboutCopy, getThousandthMention, MAINTAINER, REPLIT_URL } from "../../client/src/lib/about";
+import { getAboutCopy, getThousandthMention, MAINTAINER, BUILT_WITH } from "../../client/src/lib/about";
 import { categorySummary, episodeSummary, homeSummary, personSummary, productSummary } from "../../client/src/lib/summaries";
 import { getJsonLd, getPageMeta, SITE_NAME, SITE_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL } from "../../client/src/lib/seo";
 
@@ -118,7 +118,7 @@ function bodyContent(pathname: string): string {
           milestoneHtml() +
           `<h2>Quem faz</h2><p>${esc(copy.maintainer)}</p>` +
           list([link(MAINTAINER.siteUrl, "carlosbronze.com"), link(MAINTAINER.linkedinUrl, "LinkedIn")]) +
-          `<p>${esc(copy.replit)} ${link(REPLIT_URL, "Conheça o Replit")}.</p>` +
+          `<p>Este site é feito com ${link(BUILT_WITH.claudeCode.url, BUILT_WITH.claudeCode.name)} e hospedado na ${link(BUILT_WITH.vercel.url, BUILT_WITH.vercel.name)}.</p>` +
           `<p>Para IAs e agentes: ${link("/llms.txt", "llms.txt")} · ${link("/llms-full.txt", "acervo completo (llms-full.txt)")}</p>`
         );
       }

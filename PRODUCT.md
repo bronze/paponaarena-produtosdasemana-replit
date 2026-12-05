@@ -31,7 +31,7 @@ Sucesso significa:
 
 - Projeto de fã independente, sem vínculo formal com o podcast nem com a Product Arena.
 - O mantenedor (Carlos Bronze) adiciona as menções manualmente a cada episódio novo, em `client/src/lib/data/` (há uma skill `add-produtos` para isso).
-- O site vive em https://radar.carlosbronze.com (hospedado na Vercel desde dezembro de 2026) e foi feito com Replit.
+- O site vive em https://radar.carlosbronze.com e é feito com Claude Code, hospedado na Vercel (até dezembro de 2026 foi feito e hospedado no Replit).
 - O podcast está no YouTube (`@PaponaArena`) e no Spotify; cada episódio no site aponta para os dois.
 
 ## Capabilities and Constraints
@@ -48,7 +48,7 @@ Sucesso significa:
 
 - Nome: **Papo na Arena Radar**.
 - Homenagem de fã, **nunca** apresentada como site oficial: o aviso "Projeto de fã, não oficial" fica sempre visível, e o site não usa o logo nem o wordmark da Product Arena.
-- Crédito ao Replit ("Feito com Replit") faz parte do site.
+- O crédito "Feito com Claude Code e hospedado na Vercel" aparece na sidebar e na página /sobre (antes era "Feito com Replit").
 - Textos em português do Brasil, linguagem simples e direta.
 
 ## Evidence on Hand

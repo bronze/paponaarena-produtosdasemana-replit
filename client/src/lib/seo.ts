@@ -119,7 +119,7 @@ export function getPageMeta(pathname: string): PageMeta {
         return {
           title: `Sobre o Papo na Arena e o Radar de Produtos da Semana | ${SITE_NAME}`,
           description:
-            "Conheça o podcast Papo na Arena, de Arthur e Aíquis, e o Radar que reúne todos os produtos da semana citados nos episódios. Site feito com Replit.",
+            "Conheça o podcast Papo na Arena, de Arthur e Aíquis, e o Radar que reúne todos os produtos da semana citados nos episódios. Site feito com Claude Code e hospedado na Vercel.",
           canonicalPath: "/sobre",
         };
       case "pessoas":

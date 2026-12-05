@@ -14,7 +14,7 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { REPLIT_URL } from "@/lib/about";
+import { BUILT_WITH } from "@/lib/about";
 import { getLastUpdated } from "@/lib/data-utils";
 import { formatShortDate } from "@/lib/dates";
 
@@ -88,13 +88,23 @@ export function AppSidebar() {
           </Link>
           Feito com{" "}
           <a
-            href={REPLIT_URL}
+            href={BUILT_WITH.claudeCode.url}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium underline-offset-2 hover:underline"
-            onClick={() => posthog.capture("replit_link_clicked", { source: "sidebar" })}
+            onClick={() => posthog.capture("built_with_link_clicked", { tool: "claude-code", source: "sidebar" })}
           >
-            Replit
+            {BUILT_WITH.claudeCode.name}
+          </a>{" "}
+          e hospedado na{" "}
+          <a
+            href={BUILT_WITH.vercel.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline-offset-2 hover:underline"
+            onClick={() => posthog.capture("built_with_link_clicked", { tool: "vercel", source: "sidebar" })}
+          >
+            {BUILT_WITH.vercel.name}
           </a>
           <time dateTime={lastUpdated} className="block py-1" data-testid="text-last-updated">
             Atualizado em {formatShortDate(lastUpdated)}
