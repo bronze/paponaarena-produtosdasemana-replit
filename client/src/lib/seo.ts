@@ -1,5 +1,5 @@
-import { categoryLabel, categoryPath } from "./categories";
-import { MAINTAINER } from "./about";
+import { categoryLabel, categoryPath } from "./categories.ts";
+import { MAINTAINER } from "./about.ts";
 import {
   episodes,
   getEpisode,
@@ -17,8 +17,8 @@ import {
   resolveParent,
   getCategoryBySlug,
   getLastUpdated,
-} from "./data-utils";
-import { categorySummary, episodeSummary, personSummary, productSummary } from "./summaries";
+} from "./data-utils.ts";
+import { categorySummary, episodeSummary, personSummary, productSummary } from "./summaries.ts";
 
 export const SITE_URL = "https://radar.carlosbronze.com";
 /** Nome deste site (projeto de fã), separado do nome do podcast para as IAs não confundirem os dois. */

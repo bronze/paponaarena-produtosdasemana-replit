@@ -1,4 +1,4 @@
-import { getEpisode, getPerson, getProduct, getTotalStats, mentions } from "./data-utils";
+import { getEpisode, getPerson, getProduct, getTotalStats, mentions } from "./data-utils.ts";
 
 /** Ferramentas citadas no crédito "Feito com … e hospedado na …" (sidebar e /sobre). */
 export const BUILT_WITH = {

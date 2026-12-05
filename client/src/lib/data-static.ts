@@ -3,7 +3,7 @@
  * Importe este arquivo antes de qualquer módulo que use data-utils.
  * Nunca importe no código do navegador: isso colocaria todos os dados no JavaScript do site.
  */
-import { initData } from "./data-utils";
-import { episodes, products, people, mentions, dataRevisedAt } from "./data";
+import { initData } from "./data-utils.ts";
+import { episodes, products, people, mentions, dataRevisedAt } from "./data/index.ts";
 
 initData({ episodes, products, people, mentions, dataRevisedAt });

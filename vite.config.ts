@@ -2,8 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
-import { radarData } from "./script/vite-radar-data";
-import { prerenderSite } from "./script/vite-prerender";
+import { radarData } from "./script/vite-radar-data.ts";
+import { prerenderSite } from "./script/vite-prerender.ts";
 
 export default defineConfig({
   // "mpa": sem fallback de SPA; o plugin prerenderSite entrega cada página e o 404

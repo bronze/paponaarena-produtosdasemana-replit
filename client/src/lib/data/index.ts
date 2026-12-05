@@ -4,7 +4,7 @@
  */
 export const dataRevisedAt = "2026-12-05";
 
-export { episodes } from "./episodes";
-export { products } from "./products";
-export { people } from "./people";
-export { mentions } from "./mentions";
+export { episodes } from "./episodes.ts";
+export { products } from "./products.ts";
+export { people } from "./people.ts";
+export { mentions } from "./mentions.ts";

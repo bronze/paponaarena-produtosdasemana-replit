@@ -1,5 +1,5 @@
 import type { Episode, Product, Mention, Person, RadarData } from "./types";
-import { categorySlug } from "./categories";
+import { categorySlug } from "./categories.ts";
 
 /*
  * Os dados não são importados aqui, para não entrarem no JavaScript do site.

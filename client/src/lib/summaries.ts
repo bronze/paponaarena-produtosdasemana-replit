@@ -1,6 +1,6 @@
-import { categoryLabel } from "./categories";
-import { formatLongDate } from "./dates";
-import { joinNames } from "./text";
+import { categoryLabel } from "./categories.ts";
+import { formatLongDate } from "./dates.ts";
+import { joinNames } from "./text.ts";
 import {
   getEpisode,
   getEpisodeCast,
@@ -15,7 +15,7 @@ import {
   getProductsForCategory,
   getTotalStats,
   mentions as allMentions,
-} from "./data-utils";
+} from "./data-utils.ts";
 import type { Mention } from "./types";
 
 /**

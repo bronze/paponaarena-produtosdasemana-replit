@@ -1,7 +1,7 @@
-import { episodes, products, people } from "../../client/src/lib/data";
-import { getCategoryBySlug, getUniqueCategories } from "../../client/src/lib/data-utils";
-import { categoryPath } from "../../client/src/lib/categories";
-import { getLastModified, SITE_URL } from "../../client/src/lib/seo";
+import { episodes, products, people } from "../../client/src/lib/data/index.ts";
+import { getCategoryBySlug, getUniqueCategories } from "../../client/src/lib/data-utils.ts";
+import { categoryPath } from "../../client/src/lib/categories.ts";
+import { getLastModified, SITE_URL } from "../../client/src/lib/seo.ts";
 
 const episodeIds = new Set(episodes.map((e) => String(e.id)));
 const productIds = new Set(products.map((p) => p.id));

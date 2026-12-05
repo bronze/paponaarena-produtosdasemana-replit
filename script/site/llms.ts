@@ -1,4 +1,4 @@
-import { categoryLabel, categoryPath } from "../../client/src/lib/categories";
+import { categoryLabel, categoryPath } from "../../client/src/lib/categories.ts";
 import {
   episodes,
   getEpisodeCast,
@@ -12,9 +12,9 @@ import {
   getUniqueCategories,
   people,
   getMentionsForPerson,
-} from "../../client/src/lib/data-utils";
-import { getAboutCopy, MAINTAINER } from "../../client/src/lib/about";
-import { formatList, SITE_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL } from "../../client/src/lib/seo";
+} from "../../client/src/lib/data-utils.ts";
+import { getAboutCopy, MAINTAINER } from "../../client/src/lib/about.ts";
+import { formatList, SITE_URL, SPOTIFY_SHOW_URL, YOUTUBE_CHANNEL_URL } from "../../client/src/lib/seo.ts";
 
 // Arquivos para LLMs (https://llmstxt.org): /llms.txt é o índice curto, /llms-full.txt traz o acervo inteiro.
 
