@@ -158,6 +158,12 @@
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
   }
+
+  /* O Tailwind 4 deixou os botões com cursor padrão; o Tailwind 3 (e o site) usavam a mãozinha */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Títulos no estilo do DESIGN.md: pesados e com tracking negativo */
