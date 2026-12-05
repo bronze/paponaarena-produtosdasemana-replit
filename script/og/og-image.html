@@ -1,8 +1,9 @@
 <!doctype html>
 <!-- Template da imagem OpenGraph (1200×630). Os {{marcadores}} são preenchidos por script/og-image.ts. -->
 <html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Arquivo local do pacote @fontsource-variable (mesma fonte do site), embutida por script/og-image.ts */
+  @font-face { font-family:"Plus Jakarta Sans"; font-weight:200 800; src:url("{{fontUrl}}") format("woff2"); }
   :root { /* Tons da paleta de client/public/design-system.html */
     --coral:#FF5757; --ink:#0E0E10; --on-dark:#F4F4F5; --on-dark-muted:#A1A1AA;
     /* Gradiente da onda só na escala coral: coral-900 → 700 → 500 → 300, da esquerda para a direita */
@@ -47,7 +48,7 @@
     // Marca se a Plus Jakarta Sans carregou de fato; script/og-image.ts recusa gerar a imagem com fonte substituta
     document.fonts.ready.then(() => {
       const loaded = [...document.fonts].some(
-        (f) => f.family.replace(/"/g, "") === "Plus Jakarta Sans" && f.weight === "800" && f.status === "loaded",
+        (f) => f.family.replace(/"/g, "") === "Plus Jakarta Sans" && f.status === "loaded",
       );
       document.documentElement.dataset.font = loaded ? "ok" : "missing";
     });

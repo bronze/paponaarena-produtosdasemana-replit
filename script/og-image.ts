@@ -9,11 +9,12 @@ import { getEpisodeMentionCount, getTotalStats } from "../client/src/lib/data-ut
 /**
  * Gera client/public/og-image.jpg (1200×630) a partir de script/og/og-image.html,
  * com totais e onda sonora de fundo (menções por episódio) tirados de client/src/lib/data/. Uso: `npm run og`.
- * Precisa de google-chrome (ou CHROME_PATH), do `convert` do ImageMagick e de internet (Google Fonts).
+ * Precisa de google-chrome (ou CHROME_PATH) e do `convert` do ImageMagick. A fonte vem do pacote @fontsource-variable.
  */
 const root = path.resolve(import.meta.dirname, "..");
 const template = path.join(root, "script/og/og-image.html");
 const output = path.join(root, "client/public/og-image.jpg");
+const font = path.join(root, "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2");
 const chrome = process.env.CHROME_PATH ?? "google-chrome";
 
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -47,6 +48,8 @@ const html = readFileSync(template, "utf8")
   .replace("{{mentions}}", () => fmt(stats.totalMentions))
   .replace("{{episodes}}", () => fmt(stats.totalEpisodes))
   .replace("{{waveGap}}", () => String(waveGap))
+  // Embutida como data: URL; o Chrome não carrega fonte de outro arquivo file:// (bloqueio de origem)
+  .replace("{{fontUrl}}", () => `data:font/woff2;base64,${readFileSync(font).toString("base64")}`)
   .replaceAll("{{wave}}", () => wave);
 
 function runChrome(args: string[]) {
@@ -70,7 +73,7 @@ try {
   // Sem a Plus Jakarta Sans o Chrome usaria uma fonte substituta em silêncio; melhor parar do que gerar imagem fora da marca
   const dom = runChrome(["--dump-dom", `file://${page}`]);
   if (!dom.includes('data-font="ok"')) {
-    fail("a fonte Plus Jakarta Sans não carregou (sem internet ou Google Fonts fora do ar). A imagem não foi alterada.");
+    fail(`a fonte Plus Jakarta Sans não carregou (${font}; rode pnpm install). A imagem não foi alterada.`);
   }
 
   // O headless do Chrome corta a viewport em --window-size; renderiza mais alto e recorta depois

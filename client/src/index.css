@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Plus Jakarta Sans servida pelo próprio site (variável, 200–800, com itálico), em vez do Google Fonts */
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
 
 @plugin 'tailwindcss-animate';
 @plugin '@tailwindcss/typography';
@@ -443,7 +446,7 @@
     --brand-tint: var(--coral-100);
     --highlight: var(--neutral-100);
     --link-underline: var(--neutral-300);
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-serif: Georgia, serif;
     --font-mono: Menlo, monospace;
     --radius: 0.75rem;
