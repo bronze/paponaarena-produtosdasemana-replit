@@ -1,7 +1,5 @@
 import { lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { RouteSeo } from "@/components/route-seo";
@@ -36,8 +34,7 @@ function Router() {
 
 function App() {
   return (
-    <TooltipProvider>
-      <Toaster />
+    <>
       <RouteSeo />
       <ScrollToTop />
       <SidebarProvider style={{ "--sidebar-width": "16rem" } as React.CSSProperties}>
@@ -51,7 +48,7 @@ function App() {
           </main>
         </SidebarInset>
       </SidebarProvider>
-    </TooltipProvider>
+    </>
   );
 }
 
