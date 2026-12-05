@@ -80,8 +80,8 @@ O Google e os links compartilhados apontam pro `replit.app`. Pra não perder iss
 - [ ] Apagar a pasta `server/` se tiver ficado vazia depois da Fase 1.
 - [ ] Decidir sobre o texto "Este site foi feito com Replit." em `client/src/lib/about.ts` (continua verdadeiro: tirar, manter ou trocar).
 - [ ] Atualizar o endereço em `README.md`, `PRODUCT.md`, `seo-todo.md`, `geo-todo.md`.
-- [ ] Renomear o repo no GitHub pra `paponaarena-radar` (`gh repo rename paponaarena-radar`) e atualizar o `origin` local.
-- [ ] Copiar a memória do Claude Code de `~/.claude/projects/-home-bronze-coding-paponaarena-produtosdasemana-replit/` pra `~/.claude/projects/-home-bronze-coding-paponaarena-radar/`.
+- [x] Renomear o repo no GitHub pra `paponaarena-radar` (`gh repo rename paponaarena-radar`) e atualizar o `origin` local.
+- [x] Copiar a memória do Claude Code de `~/.claude/projects/-home-bronze-coding-paponaarena-produtosdasemana-replit/` pra `~/.claude/projects/-home-bronze-coding-paponaarena-radar/`.
 - [ ] Renomear a pasta pra `~/coding/paponaarena-radar`, com o Claude Code fechado, e abrir de novo a partir da pasta nova.
 
 ---

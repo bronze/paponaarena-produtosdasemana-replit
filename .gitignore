@@ -18,3 +18,5 @@ ds-bundle/
 .impeccable
 # Metadados do Windows em arquivos baixados pelo WSL
 *:Zone.Identifier
+# Vercel CLI (projeto vinculado localmente)
+.vercel
