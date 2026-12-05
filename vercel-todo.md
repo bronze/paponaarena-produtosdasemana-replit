@@ -31,7 +31,7 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 ## Fase 2 — Configuração da Vercel no repo
 
 - [x] Um gerenciador de pacotes só: **pnpm** (`pnpm-lock.yaml`, `packageManager` no `package.json`); `package-lock.json` apagado e no `.gitignore`.
-- [ ] Conferir no primeiro deploy se a Vercel usa a versão do pnpm do `packageManager` (12.x); se não, ligar o Corepack (`ENABLE_EXPERIMENTAL_COREPACK=1`).
+- [x] Conferir no primeiro deploy se a Vercel usa a versão do pnpm do `packageManager` (12.x): usou pnpm 12.4.2, sem Corepack.
 - [x] `vercel.json` com `trailingSlash: false` também resolve `/produtos/x/`, que no `vite preview` cai no 404.
 - [x] Criar `vercel.json`:
   - `buildCommand: pnpm build`, `outputDirectory: dist/public`
@@ -47,17 +47,17 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 
 - [x] Importar o repo do GitHub na Vercel.
 - [x] Cadastrar `VITE_POSTHOG_KEY` e `VITE_POSTHOG_HOST` (production e preview).
-- [ ] Conferir o deploy de preview (`*.vercel.app`):
-  - [ ] home, uma página de cada tipo, 404 com status 404 de verdade
-  - [ ] `/sitemap.xml`, `/llms.txt`, `/robots.txt`
-  - [ ] HTML sem JavaScript (ver código-fonte) já traz título, canonical e conteúdo
+- [ ] Conferir o primeiro deploy (production em `paponaarena-radar.vercel.app`, já que o Git foi conectado direto):
+  - [x] home, uma página de cada tipo, 404 com status 404 de verdade
+  - [x] `/sitemap.xml`, `/llms.txt`, `/robots.txt`
+  - [x] HTML sem JavaScript (ver código-fonte) já traz título, canonical e conteúdo
   - [ ] eventos chegando no PostHog
 
 ## Fase 4 — Domínio
 
-- [ ] Adicionar `radar.carlosbronze.com` no projeto da Vercel.
-- [ ] No DNS do carlosbronze.com: `CNAME radar → cname.vercel-dns.com` (usar o valor que a Vercel mostrar).
-- [ ] Esperar o HTTPS ficar ativo e repetir os testes da Fase 3 no domínio final.
+- [x] Adicionar `radar.carlosbronze.com` no projeto da Vercel.
+- [x] No DNS do carlosbronze.com: `CNAME radar → cname.vercel-dns.com` (usar o valor que a Vercel mostrar).
+- [x] Esperar o HTTPS ficar ativo e repetir os testes da Fase 3 no domínio final.
 
 ## Fase 5 — Virada e redirecionamento do replit.app
 
