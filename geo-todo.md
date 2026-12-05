@@ -13,12 +13,12 @@ Base já pronta (ver `seo-todo.md`): prerender no servidor, meta tags por rota, 
 
 | Página | Schema Markup Validator | Rich Results Test |
 |---|---|---|
-| Home (`/`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2F) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2F) |
-| Episódio (`/episodios/136`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fepisodios%2F136) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fepisodios%2F136) |
-| Produto (`/produtos/claude`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fprodutos%2Fclaude) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fprodutos%2Fclaude) |
-| Pessoa (`/pessoas/arthur`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fpessoas%2Farthur) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fpessoas%2Farthur) |
-| Categoria (`/categorias/ferramentas-de-ia`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fcategorias%2Fferramentas-de-ia) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fcategorias%2Fferramentas-de-ia) |
-| Sobre (`/sobre`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fsobre) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fpaponaarena-produtosdasemana.replit.app%2Fsobre) |
+| Home (`/`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fradar.carlosbronze.com%2F) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fradar.carlosbronze.com%2F) |
+| Episódio (`/episodios/136`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fradar.carlosbronze.com%2Fepisodios%2F136) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fradar.carlosbronze.com%2Fepisodios%2F136) |
+| Produto (`/produtos/claude`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fradar.carlosbronze.com%2Fprodutos%2Fclaude) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fradar.carlosbronze.com%2Fprodutos%2Fclaude) |
+| Pessoa (`/pessoas/arthur`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fradar.carlosbronze.com%2Fpessoas%2Farthur) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fradar.carlosbronze.com%2Fpessoas%2Farthur) |
+| Categoria (`/categorias/ferramentas-de-ia`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fradar.carlosbronze.com%2Fcategorias%2Fferramentas-de-ia) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fradar.carlosbronze.com%2Fcategorias%2Fferramentas-de-ia) |
+| Sobre (`/sobre`) | [schema.org](https://validator.schema.org/#url=https%3A%2F%2Fradar.carlosbronze.com%2Fsobre) | [Rich Results](https://search.google.com/test/rich-results?url=https%3A%2F%2Fradar.carlosbronze.com%2Fsobre) |
 
 ## Diagnóstico (4/out/2026)
 

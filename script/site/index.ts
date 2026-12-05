@@ -6,7 +6,7 @@
 import "../../client/src/lib/data-static";
 
 export { prerender } from "./prerender";
-export { buildSitemap, isKnownRoute, knownRoutes, legacyRedirect } from "./routes";
+export { buildSitemap, isKnownRoute, knownRoutes } from "./routes";
 export { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
 
 /** Rota usada para gerar o 404.html (qualquer rota desconhecida serve). */

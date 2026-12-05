@@ -66,7 +66,7 @@ Ideias futuras (não feitas; mexem em analytics ou arquitetura):
 
 ## 7. Fora do código (maior impacto para busca de marca)
 
-- [x] ~~Domínio próprio~~ — decisão: **manter `paponaarena-produtosdasemana.replit.app`** (o site mostra que foi feito com Replit; Arthur é embaixador do Replit). Canonicals, sitemap e og:url usam essa URL.
+- [x] ~~Domínio próprio~~ — **atualização (2026-12-05): o site foi para `radar.carlosbronze.com`, na Vercel (ver `vercel-todo.md`).** Decisão original: manter `paponaarena-produtosdasemana.replit.app` (o site mostra que foi feito com Replit; Arthur é embaixador do Replit). Canonicals, sitemap e og:url usam essa URL.
 - [x] Reforçar a vinculação com o Replit no site: "Feito com Replit" no rodapé da sidebar e na página `/sobre`
 - [x] Google Search Console: propriedade verificada (arquivo `google6848d4bda8609a96.html`)
 - [x] Sitemap aceito no Search Console (4/out/2026; no primeiro envio tinha aparecido "Couldn't fetch"). Indexação ainda em processamento
@@ -86,7 +86,7 @@ Ideias futuras (não feitas; mexem em analytics ou arquitetura):
 
 ## Decisões
 
-- Sem domínio próprio: o site fica no `.replit.app` de propósito (vitrine do Replit).
+- ~~Sem domínio próprio: o site fica no `.replit.app` de propósito (vitrine do Replit).~~ Mudou em 2026-12-05: `radar.carlosbronze.com`.
 - Como a autoridade do domínio é baixa, o peso da busca de marca vem de backlinks (YouTube, Spotify, redes) e de texto real com "Papo na Arena" nas páginas.
 - `sameAs`: YouTube `@PaponaArena` e Spotify show `7lcBkPYn5HgEZjTkJhNUFJ`.
 
@@ -101,7 +101,7 @@ Ideias futuras (não feitas; mexem em analytics ou arquitetura):
 ## Pendencias (Editadas à mão)
 
 Escolhas que você pode querer rever
-- Em PodcastSeries, o url aponta para o Spotify, já que este site é um complemento e não o site oficial do podcast. O WebSite representa o nosso .replit.app.
+- Em PodcastSeries, o url aponta para o Spotify, já que este site é um complemento e não o site oficial do podcast. O WebSite representa o nosso radar.carlosbronze.com.
 - Não coloquei pessoas por episódio. O campo hosts existe só em 9 de 103 episódios e mistura convidados com hosts, então o dado seria impreciso.
 
 Pendente no bloco 4: checar as prévias de link no WhatsApp, LinkedIn e X. Só dá para fazer depois de publicar.

@@ -31,7 +31,7 @@ Sucesso significa:
 
 - Projeto de fã independente, sem vínculo formal com o podcast nem com a Product Arena.
 - O mantenedor (Carlos Bronze) adiciona as menções manualmente a cada episódio novo, em `client/src/lib/data/` (há uma skill `add-produtos` para isso).
-- O site vive em https://paponaarena-produtosdasemana.replit.app e é feito com Replit.
+- O site vive em https://radar.carlosbronze.com (hospedado na Vercel desde dezembro de 2026) e foi feito com Replit.
 - O podcast está no YouTube (`@PaponaArena`) e no Spotify; cada episódio no site aponta para os dois.
 
 ## Capabilities and Constraints

@@ -81,32 +81,3 @@ export function buildSitemap(): string {
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
-
-// Endereços antigos, em inglês, e os novos em português.
-// Só existiram no endereço antigo (replit.app): usados no redirecionamento de lá, não no site novo.
-const legacySections: Record<string, string> = {
-  episodes: "/episodios",
-  products: "/produtos",
-  people: "/pessoas",
-  categories: "/categorias",
-};
-
-/** Endereço novo para um caminho antigo (/products/x → /produtos/x), ou null se o caminho não for antigo. */
-export function legacyRedirect(pathname: string): string | null {
-  const [, section, rawId, ...rest] = pathname.replace(/\/+$/, "").split("/");
-  const target = legacySections[section];
-  if (!target || rest.length > 0) return null;
-  if (!rawId) return target;
-
-  if (section === "categories") {
-    // categorias antigas usavam o nome em inglês: /categories/AI%20Tools
-    let name: string;
-    try {
-      name = decodeURIComponent(rawId);
-    } catch {
-      return target;
-    }
-    return getUniqueCategories().includes(name) ? categoryPath(name) : target;
-  }
-  return `${target}/${rawId}`;
-}

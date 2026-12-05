@@ -2,7 +2,7 @@
 
 Radar dos **produtos da semana** citados no podcast **Papo na Arena**: ranking dos mais mencionados, episódios, categorias e o que cada pessoa recomendou.
 
-**Acesse:** https://paponaarena-produtosdasemana.replit.app
+**Acesse:** https://radar.carlosbronze.com
 
 Ouça o podcast: [Spotify](https://open.spotify.com/show/7lcBkPYn5HgEZjTkJhNUFJ) · [YouTube](https://www.youtube.com/@PaponaArena)
 
@@ -25,25 +25,25 @@ Este site foi feito com [Replit](https://replit.com).
 |---|---|
 | Front-end | React 18, TypeScript, Vite, [wouter](https://github.com/molefrog/wouter) (rotas) |
 | UI | Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) (Radix UI), Recharts, Lucide |
-| Servidor | Node.js, Express 5 (serve o app e gera `sitemap.xml` e o HTML de cada rota) |
+| Build e hospedagem | Plugins do Vite que prerenderizam cada página, `sitemap.xml` e `llms.txt`; site estático na [Vercel](https://vercel.com) |
 | Analytics | [PostHog](https://posthog.com) (opcional) |
 
 Os dados do podcast ficam **no próprio código** (`client/src/lib/data/`). Não há banco de dados nem API para o conteúdo.
 
-No build, esses dados viram um JSON separado do JavaScript (`assets/radar-data-[hash].json`, gerado por `script/vite-radar-data.ts`). O HTML aponta para o JSON atual, e o navegador baixa o JSON antes de renderizar. Assim código e dados têm caches independentes: um episódio novo não obriga a baixar o código de novo, e vice-versa. No servidor e nos scripts, `client/src/lib/data-static.ts` carrega os dados direto dos arquivos. O esquema de banco em `shared/schema.ts` existe, mas não é usado pelo app.
+No build, esses dados viram um JSON separado do JavaScript (`assets/radar-data-[hash].json`, gerado por `script/vite-radar-data.ts`). O HTML aponta para o JSON atual, e o navegador baixa o JSON antes de renderizar. Assim código e dados têm caches independentes: um episódio novo não obriga a baixar o código de novo, e vice-versa. No build e nos scripts, `client/src/lib/data-static.ts` carrega os dados direto dos arquivos.
 
 ## Rodando localmente
 
-Requisitos: **Node.js 20 ou superior** e npm.
+Requisitos: **Node.js 22 ou superior** e **pnpm** (a versão está no campo `packageManager` do `package.json`; com o Corepack ligado, ela é instalada sozinha).
 
 ```bash
-git clone https://github.com/bronze/paponaarena-produtosdasemana-replit.git
-cd paponaarena-produtosdasemana-replit
+git clone https://github.com/bronze/paponaarena-radar.git
+cd paponaarena-radar
 pnpm install
 pnpm dev
 ```
 
-O app abre em http://localhost:5000 (use a variável `PORT` para trocar a porta).
+O app abre em http://localhost:5000.
 
 ### Variáveis de ambiente (opcionais)
 
@@ -79,7 +79,7 @@ client/
       data/           # TODOS os dados, um arquivo por tipo:
                       #   episodes.ts, products.ts, people.ts, mentions.ts
       data-utils.ts   # agregações e rankings (recebe os dados via initData)
-      data-static.ts  # carrega os dados no Node (servidor e scripts); nunca no navegador
+      data-static.ts  # carrega os dados no Node (build e scripts); nunca no navegador
       seo.ts          # title, description, canonical e JSON-LD por rota
 script/
   build.ts            # checagens + build do Vite + conferência das páginas geradas
@@ -92,6 +92,8 @@ script/
     llms.ts           # llms.txt e llms-full.txt
 attached_assets/      # avatares e áudios usados nas páginas de pessoa
 ```
+
+Atalhos de import: `@/` aponta para `client/src/` e `@assets/` para `attached_assets/`.
 
 ## Modelo de dados
 
@@ -131,7 +133,7 @@ Quem usa o [Claude Code](https://claude.com/claude-code) pode automatizar as men
 
 ## SEO
 
-O site é uma SPA, mas cada rota sai do servidor com HTML pronto para buscadores e prévias de link:
+O site é uma SPA, mas cada rota é gerada no build como um HTML pronto para buscadores e prévias de link:
 
 - `<head>` por página (title, description, canonical, Open Graph, Twitter Card);
 - dados estruturados JSON-LD (`WebSite`, `PodcastSeries`, `PodcastEpisode`, `BreadcrumbList`);
@@ -142,13 +144,14 @@ O plano e o que já foi feito estão em [`seo-todo.md`](seo-todo.md).
 
 ## Deploy
 
-O site é estático: `pnpm build` gera tudo em `dist/public/` (HTML de cada página, sitemap e llms.txt), então basta republicar depois de alterar os dados. A migração do Replit para a Vercel está em [`vercel-todo.md`](vercel-todo.md).
+O site é estático e fica na Vercel, em https://radar.carlosbronze.com. O repositório está conectado ao projeto: cada push no `main` gera um deploy de produção, e outras branches geram previews. A configuração está em [`vercel.json`](vercel.json) (`pnpm build`, saída em `dist/public/`, URLs sem `.html` e sem barra no final, cache longo em `/assets/`). A migração do Replit para a Vercel está registrada em [`vercel-todo.md`](vercel-todo.md).
+
+A única configuração na Vercel são as variáveis `VITE_POSTHOG_KEY` e `VITE_POSTHOG_HOST` (production e preview). O DNS do `carlosbronze.com` também fica na Vercel; o `radar` precisa do seu próprio CNAME (ver a Fase 4 do `vercel-todo.md`).
 
 O gerenciador de pacotes oficial é o **pnpm** (`pnpm-lock.yaml`); não use `npm install`.
 
 ## Documentação extra
 
-- [`replit.md`](replit.md): visão geral da arquitetura do projeto.
 - [`posthog-setup-report.md`](posthog-setup-report.md): eventos de analytics instrumentados.
 
 ## Contribuindo
