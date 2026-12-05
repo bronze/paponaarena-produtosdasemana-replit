@@ -4,6 +4,7 @@ import path from "path";
 import { checkData, checkPrerender } from "./check-data";
 import { mentions } from "../client/src/lib/data";
 import { knownRoutes, routeFile } from "./site";
+import { SITE_URL } from "../client/src/lib/seo";
 
 
 async function buildAll() {
@@ -68,6 +69,12 @@ async function checkPages() {
     await readFile(path.join(outDir, file)).catch(() => {
       throw new Error(`${file} ausente em ${outDir}`);
     });
+  }
+  // index.html e robots.txt têm o endereço do site escrito à mão: não podem sobrar links pro endereço antigo
+  for (const file of ["index.html", "robots.txt"]) {
+    const content = await readFile(path.join(outDir, file), "utf-8");
+    if (content.includes("replit.app")) throw new Error(`${file} ainda aponta para replit.app, esperado ${SITE_URL}`);
+    if (!content.includes(SITE_URL)) throw new Error(`${file} não cita ${SITE_URL}`);
   }
   console.log(`${routes.length} páginas + 404.html conferidas`);
 }

@@ -32,15 +32,16 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 
 - [x] Um gerenciador de pacotes só: **pnpm** (`pnpm-lock.yaml`, `packageManager` no `package.json`); `package-lock.json` apagado e no `.gitignore`.
 - [ ] Conferir no primeiro deploy se a Vercel usa a versão do pnpm do `packageManager` (12.x); se não, ligar o Corepack (`ENABLE_EXPERIMENTAL_COREPACK=1`).
-- [ ] `vercel.json` com `trailingSlash: false` também resolve `/produtos/x/`, que no `vite preview` cai no 404.
-- [ ] Criar `vercel.json`:
+- [x] `vercel.json` com `trailingSlash: false` também resolve `/produtos/x/`, que no `vite preview` cai no 404.
+- [x] Criar `vercel.json`:
   - `buildCommand: pnpm build`, `outputDirectory: dist/public`
   - `cleanUrls: true` (serve `produtos/x.html` em `/produtos/x`)
   - `trailingSlash: false` (`/produtos/` → `/produtos`, igual hoje)
   - cabeçalho `Cache-Control: public, max-age=31536000, immutable` em `/assets/*` (os HTMLs ficam com o padrão da Vercel, que sempre confere se há versão nova)
-- [ ] Trocar `SITE_URL` para `https://radar.carlosbronze.com` e atualizar `client/index.html` e `robots.txt`.
-- [ ] Regenerar a `og-image.jpg` se ela mostrar o endereço (`pnpm og`).
-- [ ] **Não** publicar no Replit depois dessa troca: os canonicals passariam a apontar pro domínio novo antes de ele existir.
+  - `installCommand: pnpm install --frozen-lockfile`, `framework: null` e `Content-Type` com `charset=utf-8` nos `llms*.txt`
+- [x] Trocar `SITE_URL` para `https://radar.carlosbronze.com` e atualizar `client/index.html` e `robots.txt`. O build falha se algum dos dois ainda citar `replit.app`.
+- [x] `og-image.jpg` não mostra o endereço: não precisa regenerar.
+- [x] **Não** publicar no Replit depois dessa troca: os canonicals passariam a apontar pro domínio novo antes de ele existir.
 
 ## Fase 3 — Projeto na Vercel (preview)
 

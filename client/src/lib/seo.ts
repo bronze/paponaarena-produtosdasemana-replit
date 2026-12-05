@@ -20,7 +20,7 @@ import {
 } from "./data-utils";
 import { categorySummary, episodeSummary, personSummary, productSummary } from "./summaries";
 
-export const SITE_URL = "https://paponaarena-produtosdasemana.replit.app";
+export const SITE_URL = "https://radar.carlosbronze.com";
 /** Nome deste site (projeto de fã), separado do nome do podcast para as IAs não confundirem os dois. */
 export const SITE_NAME = "Papo na Arena Radar";
 export const PODCAST_NAME = "Papo na Arena";

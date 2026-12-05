@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paponaarena-produtosdasemana.replit.app/sitemap.xml
+Sitemap: https://radar.carlosbronze.com/sitemap.xml
 
-# Resumo para LLMs: https://paponaarena-produtosdasemana.replit.app/llms.txt
-# Acervo completo: https://paponaarena-produtosdasemana.replit.app/llms-full.txt
+# Resumo para LLMs: https://radar.carlosbronze.com/llms.txt
+# Acervo completo: https://radar.carlosbronze.com/llms-full.txt
