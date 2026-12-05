@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
+  "packageManager": "pnpm@12.4.2",
   "scripts": {
     "dev": "vite",
     "build": "tsx script/build.ts",

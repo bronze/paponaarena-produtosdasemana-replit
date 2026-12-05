@@ -39,8 +39,8 @@ Requisitos: **Node.js 20 ou superior** e npm.
 ```bash
 git clone https://github.com/bronze/paponaarena-produtosdasemana-replit.git
 cd paponaarena-produtosdasemana-replit
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 O app abre em http://localhost:5000 (use a variável `PORT` para trocar a porta).
@@ -60,11 +60,11 @@ Sem elas, o app funciona normalmente e o PostHog simplesmente não é iniciado. 
 
 | Comando | O que faz |
 |---|---|
-| `npm run dev` | Servidor de desenvolvimento do Vite (porta 5000), com as páginas já prerenderizadas |
-| `npm run build` | Valida os dados e gera o site estático em `dist/public/` (um HTML por página) |
-| `npm run preview` | Serve o `dist/public/` gerado, como vai ficar no ar |
-| `npm run check` | Checagem de tipos (`tsc`) |
-| `npm run check:data` | Valida a consistência dos dados (ids, menções, hosts/cohosts) |
+| `pnpm dev` | Servidor de desenvolvimento do Vite (porta 5000), com as páginas já prerenderizadas |
+| `pnpm build` | Valida os dados e gera o site estático em `dist/public/` (um HTML por página) |
+| `pnpm preview` | Serve o `dist/public/` gerado, como vai ficar no ar |
+| `pnpm check` | Checagem de tipos (`tsc`) |
+| `pnpm check:data` | Valida a consistência dos dados (ids, menções, hosts/cohosts) |
 
 ## Estrutura do projeto
 
@@ -124,7 +124,7 @@ Tudo vive em `client/src/lib/data/`, uma lista por arquivo (`episodes.ts`, `prod
 4. Valide:
 
    ```bash
-   npx tsc && npm run check:data
+   pnpm check && pnpm check:data
    ```
 
 Quem usa o [Claude Code](https://claude.com/claude-code) pode automatizar as menções com o comando `/add-produtos`, definido em [`.claude/commands/add-produtos.md`](.claude/commands/add-produtos.md).
@@ -142,12 +142,9 @@ O plano e o que já foi feito estão em [`seo-todo.md`](seo-todo.md).
 
 ## Deploy
 
-O deploy é feito no Replit (autoscale):
+O site é estático: `pnpm build` gera tudo em `dist/public/` (HTML de cada página, sitemap e llms.txt), então basta republicar depois de alterar os dados. A migração do Replit para a Vercel está em [`vercel-todo.md`](vercel-todo.md).
 
-- build: `npm run build`
-- execução: `node ./dist/index.cjs`
-
-O sitemap e o HTML das rotas são gerados quando o servidor sobe, então basta republicar depois de alterar os dados.
+O gerenciador de pacotes oficial é o **pnpm** (`pnpm-lock.yaml`); não use `npm install`.
 
 ## Documentação extra
 
@@ -156,7 +153,7 @@ O sitemap e o HTML das rotas são gerados quando o servidor sobe, então basta r
 
 ## Contribuindo
 
-Sugestões e correções são bem-vindas. Se encontrou uma menção errada, um produto faltando ou uma pessoa duplicada, abra uma *issue* ou um *pull request* alterando os arquivos em `client/src/lib/data/`. Rode `npx tsc && npm run check:data` antes de enviar.
+Sugestões e correções são bem-vindas. Se encontrou uma menção errada, um produto faltando ou uma pessoa duplicada, abra uma *issue* ou um *pull request* alterando os arquivos em `client/src/lib/data/`. Rode `pnpm check && pnpm check:data` antes de enviar.
 
 ## Licença
 
