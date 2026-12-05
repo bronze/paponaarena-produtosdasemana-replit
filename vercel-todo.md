@@ -58,6 +58,7 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 - [x] Adicionar `radar.carlosbronze.com` no projeto da Vercel.
 - [x] No DNS do carlosbronze.com: `CNAME radar → cname.vercel-dns.com` (usar o valor que a Vercel mostrar).
 - [x] Esperar o HTTPS ficar ativo e repetir os testes da Fase 3 no domínio final.
+- [x] `CNAME radar → 9e0dd9166fffca34.vercel-dns-017.com` criado no DNS da Vercel. Antes o `radar` funcionava pelo curinga `*`, mas o registro de verificação do Bing (`621f….radar`, CNAME pra `verify.bing.com`) faz o curinga deixar de valer pro `radar`. Não apagar o CNAME do `radar`.
 
 ## Fase 5 — Virada (sem redirect do replit.app)
 
