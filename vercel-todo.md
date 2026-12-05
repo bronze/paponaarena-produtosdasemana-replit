@@ -45,8 +45,8 @@ Depois da Fase 1, o deploy do Replit (`node ./dist/index.cjs`) não funciona mai
 
 ## Fase 3 — Projeto na Vercel (preview)
 
-- [ ] Importar o repo do GitHub na Vercel.
-- [ ] Cadastrar `VITE_POSTHOG_KEY` e `VITE_POSTHOG_HOST`.
+- [x] Importar o repo do GitHub na Vercel.
+- [x] Cadastrar `VITE_POSTHOG_KEY` e `VITE_POSTHOG_HOST` (production e preview).
 - [ ] Conferir o deploy de preview (`*.vercel.app`):
   - [ ] home, uma página de cada tipo, 404 com status 404 de verdade
   - [ ] `/sitemap.xml`, `/llms.txt`, `/robots.txt`

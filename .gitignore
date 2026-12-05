@@ -20,3 +20,4 @@ ds-bundle/
 *:Zone.Identifier
 # Vercel CLI (projeto vinculado localmente)
 .vercel
+.env*
